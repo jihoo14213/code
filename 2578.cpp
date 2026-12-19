@@ -14,9 +14,6 @@ int lines(){
             if (map[j][i]==0){
                 cnt2++;
             }
-            else {
-                break;
-            }
         }
         if (cnt1==5){
             ans++;
@@ -41,6 +38,7 @@ int lines(){
     if (cnt2==5){
         ans++;
     }
+    return ans;
 }
 int main(){
     for (int i=0;i<5;i++){
@@ -52,9 +50,9 @@ int main(){
     }
     for (int i=0;i<25;i++){
         scanf("%d",&num[i]);
-        map[pr[num[i]]][pc[num[i]]]==0;
-        if (lines()==3){
-            printf("%d",i);
+        map[pr[num[i]]][pc[num[i]]]=0;
+        if (lines()>=3){
+            printf("%d",i+1);
             break;
         }
     }
